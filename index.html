@@ -576,56 +576,62 @@
     .tabbar .tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
     .tab-panel { display:none; }
     .tab-panel.active { display:block; }
-    /* ===== Base de Dados compartilhada ===== */
+    /* ===== Bases de Dados (estilo Notion) ===== */
     .db-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
     .db-title { margin:0 0 6px; font-size:24px; letter-spacing:-0.02em; }
     .db-sub { margin:0; color:var(--muted); max-width:640px; font-size:14px; }
-    .db-status { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 12px; white-space:nowrap; }
-    .db-dot { width:9px; height:9px; border-radius:50%; background:var(--muted); transition:background .2s ease; }
+    .db-status { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+    .db-dot { width:9px; height:9px; border-radius:50%; background:var(--muted); transition:background .2s ease; flex:0 0 auto; }
     .db-dot.ok { background:var(--green); }
     .db-dot.warn { background:var(--orange); }
     .db-dot.err { background:var(--red); }
-    .db-config { border:1px solid var(--border); border-radius:12px; background:var(--canvas); margin-bottom:16px; }
-    .db-config > summary { cursor:pointer; padding:12px 16px; font-weight:650; list-style:none; }
-    .db-config > summary::-webkit-details-marker { display:none; }
-    .db-config-body { padding:0 16px 16px; display:flex; flex-direction:column; gap:8px; }
-    .db-config-body label { font-size:13px; color:var(--muted); }
-    .db-config-body textarea { width:100%; min-height:120px; resize:vertical; font-family:Menlo,Consolas,monospace; font-size:13px; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#141414; color:var(--text); }
-    .db-config-body input[type=text] { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#141414; color:var(--text); font-size:14px; }
-    .db-config-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+    .db-online { color:var(--green); }
     .db-hint { font-size:12px; color:var(--muted); margin:4px 0 0; }
-    .db-help { border:1px solid var(--border); border-radius:12px; background:var(--canvas); margin-bottom:16px; }
-    .db-help > summary { cursor:pointer; padding:12px 16px; font-weight:650; list-style:none; color:var(--muted); }
-    .db-help > summary::-webkit-details-marker { display:none; }
-    .db-help-body { padding:0 16px 16px; font-size:14px; color:var(--muted); }
-    .db-help-body code, .db-help-body pre { font-family:Menlo,Consolas,monospace; }
-    .db-help-body pre { background:#141414; border:1px solid var(--border); border-radius:10px; padding:12px; overflow-x:auto; font-size:13px; color:var(--text); }
-    .db-help-body ol { padding-left:20px; }
-    .db-help-body li { margin:6px 0; }
-    .db-toolbar { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
-    .db-online { font-size:13px; color:var(--green); margin-left:auto; }
-    .db-empty { padding:32px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:12px; }
-    .db-table { min-width:0; width:100%; border-collapse:collapse; background:var(--canvas); }
-    .db-table th, .db-table td { border-bottom:1px solid var(--border); border-right:1px solid var(--border); padding:0; }
-    .db-table th:last-child, .db-table td:last-child { border-right:0; }
-    .db-table th { background:var(--soft); position:relative; }
-    .db-colname { width:100%; background:transparent; border:0; color:var(--text); font-weight:700; font-size:14px; padding:10px 28px 10px 12px; }
-    .db-cell { width:100%; background:transparent; border:0; color:var(--text); font-size:14px; padding:10px 12px; }
-    .db-cell:focus, .db-colname:focus { outline:2px solid var(--accent-soft); outline-offset:-2px; background:rgba(94,159,232,.08); }
-    .db-del-col { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:16px; line-height:1; padding:2px 4px; border-radius:6px; }
-    .db-del-col:hover { color:var(--red); background:var(--red-soft); }
-    .db-actions-col { width:44px; min-width:44px; text-align:center; }
-    .db-del-row { background:transparent; border:0; cursor:pointer; font-size:15px; padding:6px; border-radius:6px; }
-    .db-del-row:hover { background:var(--red-soft); }
-    .db-auth { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border:1px solid var(--border); border-radius:12px; background:var(--canvas); padding:12px 16px; margin-bottom:16px; }
+    .db-authbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border:1px solid var(--border); border-radius:12px; background:var(--canvas); padding:12px 16px; margin-bottom:16px; }
     .db-auth-msg { color:var(--muted); font-size:14px; }
     .db-auth-msg.err { color:var(--red); }
     .db-auth-msg.ok { color:var(--green); }
+    .db-settings, .db-help { border:1px solid var(--border); border-radius:12px; background:var(--canvas); margin-top:16px; }
+    .db-settings > summary, .db-help > summary { cursor:pointer; padding:12px 16px; font-weight:650; list-style:none; color:var(--muted); }
+    .db-settings > summary::-webkit-details-marker, .db-help > summary::-webkit-details-marker { display:none; }
+    .db-settings-body, .db-help-body { padding:0 16px 16px; display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--muted); }
+    .db-settings-body label { font-size:13px; color:var(--muted); }
+    .db-settings-body textarea, #dbEmailsInput { width:100%; min-height:80px; resize:vertical; font-family:Menlo,Consolas,monospace; font-size:13px; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#141414; color:var(--text); }
     .db-mode { display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 4px; }
     .db-mode label { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); border-radius:10px; padding:8px 12px; cursor:pointer; font-size:14px; color:var(--text); }
     .db-mode input { accent-color:var(--accent); }
-    .db-copy { margin-top:8px; }
-    #dbEmailsInput { min-height:80px; }
+    .db-help-body code { font-family:Menlo,Consolas,monospace; }
+    .db-help-body pre { background:#141414; border:1px solid var(--border); border-radius:10px; padding:12px; overflow-x:auto; font-size:13px; color:var(--text); white-space:pre; }
+    .db-help-body ol { padding-left:20px; margin:0; }
+    .db-help-body li { margin:6px 0; }
+    .db-copy { margin-top:8px; align-self:flex-start; }
+
+    .db-empty { padding:28px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:10px; }
+    .db-table-wrap { border:1px solid var(--border); border-radius:10px; overflow:auto; background:transparent; }
+    .db-table { width:100%; min-width:0; border-collapse:collapse; background:transparent; font-size:14px; }
+    .db-table th, .db-table td { border-bottom:1px solid rgba(255,255,255,0.075); border-right:1px solid rgba(255,255,255,0.05); padding:0; text-align:left; vertical-align:middle; }
+    .db-table th:last-child, .db-table td:last-child { border-right:0; }
+    .db-table tbody tr:last-child td { border-bottom:0; }
+    .db-table thead th { background:rgba(255,255,255,0.02); position:relative; height:36px; }
+    .db-colname { width:100%; background:transparent; border:0; color:var(--muted); font-weight:500; font-size:13px; padding:8px 26px 8px 12px; }
+    .db-colname::placeholder { color:rgba(255,255,255,0.35); }
+    .db-cell { width:100%; background:transparent; border:0; color:var(--text); font-size:14px; padding:9px 12px; }
+    .db-cell::placeholder { color:rgba(255,255,255,0.3); }
+    .db-table tbody tr:hover td { background:rgba(255,255,255,0.028); }
+    .db-cell:focus, .db-colname:focus { outline:1.5px solid var(--accent); outline-offset:-1.5px; background:rgba(94,159,232,0.10); }
+    .db-del-col { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:15px; line-height:1; padding:2px 5px; border-radius:6px; opacity:0; transition:opacity .12s ease; }
+    .db-table thead th:hover .db-del-col { opacity:1; }
+    .db-del-col:hover { color:var(--red); background:var(--red-soft); }
+    .db-addcol-th { width:46px; min-width:46px; text-align:center; }
+    .db-addcol { background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:18px; line-height:1; width:100%; height:36px; }
+    .db-addcol:hover { color:var(--text); background:rgba(255,255,255,0.05); }
+    .db-actions-col { width:40px; min-width:40px; text-align:center; }
+    .db-del-row { background:transparent; border:0; cursor:pointer; font-size:14px; padding:6px; border-radius:6px; color:var(--muted); opacity:0; transition:opacity .12s ease; }
+    .db-table tbody tr:hover .db-del-row { opacity:1; }
+    .db-del-row:hover { color:var(--red); background:var(--red-soft); }
+    .db-newrow td { padding:0; background:transparent !important; }
+    .db-newbtn { display:flex; align-items:center; gap:8px; width:100%; background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:14px; padding:10px 12px; text-align:left; }
+    .db-newbtn:hover { background:rgba(255,255,255,0.03); color:var(--text); }
 
 
     /* ===== Comparação ===== */
@@ -884,7 +890,8 @@
     <nav class="tabbar no-print" aria-label="Seções">
       <button type="button" class="tab-btn active" data-tab="nota">Nota Fiscal</button>
       <button type="button" class="tab-btn" data-tab="comp">Comparação</button>
-      <button type="button" class="tab-btn" data-tab="dados">Base de Dados</button>
+      <button type="button" class="tab-btn" data-tab="notas">Notas</button>
+      <button type="button" class="tab-btn" data-tab="contatos">Contatos</button>
     </nav>
     <div id="panel-nota" class="tab-panel active">
     <section class="hero no-print">
@@ -1059,74 +1066,80 @@
       </section>
     </div>
 
-    <div id="panel-dados" class="tab-panel">
-      <section class="db-wrap no-print">
+    <div id="panel-notas" class="tab-panel">
+      <section class="db-wrap no-print" data-node="notas">
         <div class="db-head">
           <div>
-            <h2 class="db-title">Base de Dados compartilhada</h2>
-            <p class="db-sub">Tabela colaborativa com sincronização instantânea. Escolha acesso <strong>aberto</strong> (sem login) ou <strong>restrito</strong> a e-mails específicos.</p>
+            <h2 class="db-title">Notas</h2>
+            <p class="db-sub">Base de dados colaborativa com sincronização em tempo real, compartilhada com todos que abrirem esta página.</p>
           </div>
-          <div class="db-status" id="dbStatus"><span class="db-dot" id="dbDot"></span><span id="dbStatusText">Não conectado</span></div>
+          <div class="db-status"><span class="db-dot"></span><span class="db-status-text">Conectando…</span><span class="db-online"></span></div>
         </div>
 
-        <details class="db-config" id="dbConfigBox" open>
-          <summary>⚙️ Configurações da tabela</summary>
-          <div class="db-config-body">
-            <p class="db-hint" style="margin-top:0;">✅ Conexão com o Firebase já configurada no código — a página conecta automaticamente ao abrir.</p>
-            <label for="dbRoomInput">Nome da sala/tabela (todos precisam usar o mesmo nome):</label>
-            <input type="text" id="dbRoomInput" value="tabela-principal" />
+        <div class="db-authbar" style="display:none;">
+          <span class="db-auth-msg">Entre com sua conta Google para acessar.</span>
+          <button type="button" class="btn primary db-signin">Entrar com Google</button>
+          <button type="button" class="btn db-signout" style="display:none;">Sair</button>
+        </div>
 
-            <label>Modo de acesso:</label>
+        <div class="db-empty">Carregando…</div>
+        <div class="db-table-wrap" style="display:none;">
+          <table class="db-table"><thead></thead><tbody></tbody></table>
+        </div>
+
+        <details class="db-settings">
+          <summary>⚙️ Acesso</summary>
+          <div class="db-settings-body">
+            <p class="db-hint" style="margin:0;">✅ Firebase já configurado no código — conecta automaticamente. As abas <strong>Notas</strong> e <strong>Contatos</strong> usam o mesmo projeto.</p>
+            <label>Modo de acesso (vale para as duas abas):</label>
             <div class="db-mode" role="group" aria-label="Modo de acesso">
               <label><input type="radio" name="dbMode" value="open" checked /> Aberto (sem login)</label>
               <label><input type="radio" name="dbMode" value="restricted" /> Restrito por e-mail (Google)</label>
             </div>
-
             <div id="dbEmailsWrap" style="display:none;">
               <label for="dbEmailsInput">E-mails autorizados (um por linha ou separados por vírgula):</label>
               <textarea id="dbEmailsInput" placeholder="fulano@gmail.com&#10;beltrano@empresa.com"></textarea>
             </div>
-
-            <div class="db-config-actions">
-              <button type="button" class="btn primary" id="dbConnectBtn">Aplicar</button>
-            </div>
-            <p class="db-hint">A configuração fica salva neste navegador. No modo restrito, só os e-mails da lista conseguem entrar — garantido pelas regras do Firebase (não só pela tela).</p>
+            <div><button type="button" class="btn primary" id="dbApply">Aplicar</button></div>
           </div>
         </details>
 
-        <div class="db-auth" id="dbAuthBar" style="display:none;">
-          <span class="db-auth-msg" id="dbAuthMsg">Entre com sua conta Google para acessar.</span>
-          <button type="button" class="btn primary" id="dbSignIn">Entrar com Google</button>
-          <button type="button" class="btn" id="dbSignOut" style="display:none;">Sair</button>
-        </div>
-
         <details class="db-help">
-          <summary>❓ Como configurar (passo a passo)</summary>
+          <summary>❓ Como restringir por e-mail (regras do Firebase)</summary>
           <div class="db-help-body">
             <ol>
-              <li>Acesse <code>console.firebase.google.com</code> e crie um projeto.</li>
-              <li>Em <strong>Build → Realtime Database</strong>, clique em <strong>Criar banco de dados</strong>.</li>
-              <li>A <code>firebaseConfig</code> do projeto já está embutida neste arquivo — não é preciso colar nada.</li>
-              <li><strong>Somente no modo restrito:</strong> em <strong>Build → Authentication → Sign-in method</strong>, ative o provedor <strong>Google</strong>. Em <strong>Authentication → Settings → Authorized domains</strong>, adicione o domínio onde a página fica hospedada (ex.: <code>seuusuario.github.io</code>).</li>
-              <li>Na aba <strong>Regras</strong> do Realtime Database, cole as regras geradas abaixo (elas se atualizam conforme o modo e a lista de e-mails):
+              <li>Em <strong>Build → Authentication → Sign-in method</strong>, ative o provedor <strong>Google</strong>. Em <strong>Settings → Authorized domains</strong>, adicione o domínio onde a página fica hospedada.</li>
+              <li>Escolha <strong>Restrito por e-mail</strong> acima, digite os e-mails e clique em <strong>Aplicar</strong>.</li>
+              <li>Copie as regras geradas e cole na aba <strong>Regras</strong> do Realtime Database (cobre Notas e Contatos de uma vez):
                 <pre id="dbRulesOut">Escolha o modo e preencha os e-mails para gerar as regras.</pre>
                 <button type="button" class="btn db-copy" id="dbCopyRules">Copiar regras</button>
               </li>
-              <li>Clique em <strong>Conectar</strong>. No modo restrito, cada pessoa entra com o Google — só os e-mails da lista têm acesso.</li>
             </ol>
-            <p class="db-hint">⚠️ No modo aberto, qualquer pessoa com a config lê/grava. Prefira o modo restrito para dados sensíveis. O login com Google não cria senha nova — é 1 clique. Dica: se o pop-up de login for bloqueado dentro do Notion, abra a página em uma aba do navegador.</p>
+            <p class="db-hint">⚠️ No modo aberto qualquer pessoa com o link lê/grava. Prefira o modo restrito para dados sensíveis.</p>
           </div>
         </details>
+      </section>
+    </div>
 
-        <div class="db-toolbar">
-          <button type="button" class="btn" id="dbAddRow">＋ Linha</button>
-          <button type="button" class="btn" id="dbAddCol">＋ Coluna</button>
-          <span class="db-online" id="dbOnline"></span>
+    <div id="panel-contatos" class="tab-panel">
+      <section class="db-wrap no-print" data-node="contatos">
+        <div class="db-head">
+          <div>
+            <h2 class="db-title">Contatos</h2>
+            <p class="db-sub">Base de dados colaborativa de contatos, sincronizada em tempo real no mesmo projeto do Firebase.</p>
+          </div>
+          <div class="db-status"><span class="db-dot"></span><span class="db-status-text">Conectando…</span><span class="db-online"></span></div>
         </div>
 
-        <div class="db-empty" id="dbEmpty">Conecte-se para carregar a tabela compartilhada.</div>
-        <div class="table-wrap" id="dbTableWrap" style="display:none;">
-          <table class="db-table" id="dbTable"><thead></thead><tbody></tbody></table>
+        <div class="db-authbar" style="display:none;">
+          <span class="db-auth-msg">Entre com sua conta Google para acessar.</span>
+          <button type="button" class="btn primary db-signin">Entrar com Google</button>
+          <button type="button" class="btn db-signout" style="display:none;">Sair</button>
+        </div>
+
+        <div class="db-empty">Carregando…</div>
+        <div class="db-table-wrap" style="display:none;">
+          <table class="db-table"><thead></thead><tbody></tbody></table>
         </div>
       </section>
     </div>
@@ -2489,8 +2502,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
   <script>
   (function () {
-    var LS_CONFIG = 'danfeDbFirebaseConfig';
-    var LS_ROOM = 'danfeDbRoom';
     var LS_MODE = 'danfeDbMode';
     var LS_EMAILS = 'danfeDbEmails';
     var HARDCODED_CONFIG = {
@@ -2506,304 +2517,204 @@
     var HARDCODED_EMAILS = null; // ex.: 'a@x.com, b@y.com' para fixar a lista de e-mails
 
     var el = function (id) { return document.getElementById(id); };
-    var app = null, db = null, auth = null, base = null, room = 'tabela-principal';
-    var mode = 'open', allowed = [];
-    var refs = {};
-    var state = { columns: {}, rows: {} };
-    var lastSig = '';
-    var authWired = false;
+    var qsa = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+    var app = null, db = null, auth = null, mode = 'open', allowed = [], authWired = false;
+    var tables = [];
 
-    function setStatus(text, cls) {
-      var t = el('dbStatusText'), d = el('dbDot');
-      if (t) t.textContent = text;
-      if (d) d.className = 'db-dot' + (cls ? ' ' + cls : '');
-    }
-    function setAuthMsg(text, cls) {
-      var m = el('dbAuthMsg');
-      if (m) { m.textContent = text; m.className = 'db-auth-msg' + (cls ? ' ' + cls : ''); }
-    }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function getMode() { var r = document.querySelector('input[name="dbMode"]:checked'); return r ? r.value : 'open'; }
+    function parseEmails(str) { return String(str || '').split(/[\n,;]+/).map(function (e) { return e.trim().toLowerCase(); }).filter(Boolean); }
+    function currentEmails() { return parseEmails(el('dbEmailsInput') ? el('dbEmailsInput').value : ''); }
 
-    function getMode() {
-      var r = document.querySelector('input[name="dbMode"]:checked');
-      return r ? r.value : 'open';
-    }
-    function parseEmails(str) {
-      return String(str || '').split(/[\n,;]+/).map(function (e) { return e.trim().toLowerCase(); }).filter(Boolean);
-    }
     function buildRules() {
-      var m = getMode();
-      var emails = parseEmails(el('dbEmailsInput') ? el('dbEmailsInput').value : '');
       var cond;
-      if (m === 'restricted') {
-        if (emails.length === 0) { cond = 'false'; }
-        else {
-          var list = emails.map(function (e) { return "auth.token.email == '" + e.replace(/'/g, '') + "'"; }).join(' || ');
-          cond = 'auth != null && auth.token.email_verified == true && (' + list + ')';
-        }
-        return '{\n  "rules": {\n    "danfeDb": {\n      ".read": "' + cond + '",\n      ".write": "' + cond + '"\n    }\n  }\n}';
-      }
-      return '{\n  "rules": {\n    "danfeDb": {\n      ".read": true,\n      ".write": true\n    }\n  }\n}';
-    }
-    function updateRulesOut() {
-      var out = el('dbRulesOut'); if (out) out.textContent = buildRules();
-    }
-    function syncModeUI() {
-      var m = getMode();
-      var w = el('dbEmailsWrap'); if (w) w.style.display = (m === 'restricted') ? 'block' : 'none';
-      updateRulesOut();
-    }
-
-    function loadSaved() {
-      var raw = HARDCODED_CONFIG ? JSON.stringify(HARDCODED_CONFIG) : localStorage.getItem(LS_CONFIG);
-      var savedRoom = localStorage.getItem(LS_ROOM);
-      var savedMode = localStorage.getItem(LS_MODE);
-      var savedEmails = localStorage.getItem(LS_EMAILS);
-      if (savedRoom && el('dbRoomInput')) el('dbRoomInput').value = savedRoom;
-      var useEmails = (typeof HARDCODED_EMAILS !== 'undefined' && HARDCODED_EMAILS != null) ? HARDCODED_EMAILS : savedEmails;
-      var useMode = (typeof HARDCODED_MODE !== 'undefined' && HARDCODED_MODE != null) ? HARDCODED_MODE : savedMode;
-      if (useEmails && el('dbEmailsInput')) el('dbEmailsInput').value = useEmails;
-      if (useMode) { var r = document.querySelector('input[name="dbMode"][value="' + useMode + '"]'); if (r) r.checked = true; }
-      if (raw && el('dbConfigInput')) {
-        try { el('dbConfigInput').value = JSON.stringify(JSON.parse(raw), null, 2); }
-        catch (e) { el('dbConfigInput').value = raw; }
-      }
-      syncModeUI();
-      return raw;
-    }
-
-    function parseConfig(str) {
-      var s = String(str || '').trim();
-      var m = s.match(/\{[\s\S]*\}/);
-      if (m) s = m[0];
-      try { return JSON.parse(s); } catch (e) {}
-      try { return (new Function('return (' + s + ')'))(); } catch (e) {}
-      return null;
-    }
-
-    function clearTable() { state = { columns: {}, rows: {} }; lastSig = ''; render(); }
-
-    function connect(configStr) {
-      if (typeof firebase === 'undefined') { setStatus('SDK do Firebase não carregou (sem internet?)', 'err'); return; }
-      if (configStr == null) { configStr = HARDCODED_CONFIG ? JSON.stringify(HARDCODED_CONFIG) : localStorage.getItem(LS_CONFIG); }
-      var cfg = parseConfig(configStr);
-      if (!cfg || !cfg.databaseURL) { setStatus('Config inválida (falta databaseURL)', 'err'); return; }
-      mode = getMode();
-      allowed = parseEmails(el('dbEmailsInput') ? el('dbEmailsInput').value : '');
-      room = (el('dbRoomInput').value || 'tabela-principal').trim().replace(/[.#$\[\]\/]/g, '-') || 'tabela-principal';
-      base = 'danfeDb/' + room;
-
-      try {
-        app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
-      } catch (e) { setStatus('Erro ao iniciar Firebase', 'err'); return; }
-      db = firebase.database(app);
-      auth = firebase.auth(app);
-
-      localStorage.setItem(LS_CONFIG, JSON.stringify(cfg));
-      localStorage.setItem(LS_ROOM, room);
-      localStorage.setItem(LS_MODE, mode);
-      localStorage.setItem(LS_EMAILS, el('dbEmailsInput') ? el('dbEmailsInput').value : '');
-      lastSig = '';
-
-      if (mode === 'open') {
-        if (el('dbAuthBar')) el('dbAuthBar').style.display = 'none';
-        setStatus('Conectando…', 'warn');
-        subscribe();
+      if (getMode() === 'restricted') {
+        var list = currentEmails();
+        var checks = list.length ? list.map(function (e) { return "auth.token.email == '" + e + "'"; }).join(' || ') : 'false';
+        cond = "auth != null && auth.token.email_verified == true && (" + checks + ")";
       } else {
-        if (el('dbAuthBar')) el('dbAuthBar').style.display = 'flex';
-        setStatus('Aguardando login', 'warn');
-        wireAuth();
-        try { auth.getRedirectResult().catch(function () {}); } catch (e) {}
+        cond = 'true';
       }
+      var rules = { rules: { danfeDb: { '.read': cond, '.write': cond } } };
+      return JSON.stringify(rules, null, 2);
+    }
+    function updateRulesOut() { var o = el('dbRulesOut'); if (o) o.textContent = buildRules(); }
+    function syncModeUI() { var w = el('dbEmailsWrap'); if (w) w.style.display = (getMode() === 'restricted') ? 'block' : 'none'; updateRulesOut(); }
+
+    function setStatusAll(text, cls) {
+      qsa('.db-status-text').forEach(function (t) { t.textContent = text; });
+      qsa('.db-dot').forEach(function (d) { d.className = 'db-dot' + (cls ? ' ' + cls : ''); });
+    }
+    function setAuthMsgAll(text, cls) {
+      qsa('.db-auth-msg').forEach(function (m) { m.textContent = text; m.className = 'db-auth-msg' + (cls ? ' ' + cls : ''); });
+    }
+    function showAuthBars(show) { qsa('.db-authbar').forEach(function (b) { b.style.display = show ? 'flex' : 'none'; }); }
+    function setSignedInUI(user) {
+      qsa('.db-signin').forEach(function (b) { b.style.display = user ? 'none' : 'inline-flex'; });
+      qsa('.db-signout').forEach(function (b) { b.style.display = user ? 'inline-flex' : 'none'; });
     }
 
-    function wireAuth() {
-      if (authWired || !auth) return;
-      authWired = true;
-      auth.onAuthStateChanged(function (user) {
-        if (mode !== 'restricted') return;
-        if (user) {
-          var email = (user.email || '').toLowerCase();
-          var ok = allowed.length > 0 && allowed.indexOf(email) >= 0;
-          if (el('dbSignIn')) el('dbSignIn').style.display = 'none';
-          if (el('dbSignOut')) el('dbSignOut').style.display = 'inline-flex';
-          if (ok) {
-            setAuthMsg('Conectado como ' + user.email, 'ok');
-            setStatus('Conectando…', 'warn');
-            subscribe();
-          } else {
-            setAuthMsg('O e-mail ' + (user.email || '') + ' não está na lista de autorizados.', 'err');
-            setStatus('Sem acesso', 'err');
-            detach(); clearTable();
-            var em = el('dbEmpty'); if (em) { em.style.display = 'block'; em.textContent = 'Seu e-mail não tem acesso a esta base.'; }
-            var w = el('dbTableWrap'); if (w) w.style.display = 'none';
-          }
-        } else {
-          if (el('dbSignIn')) el('dbSignIn').style.display = 'inline-flex';
-          if (el('dbSignOut')) el('dbSignOut').style.display = 'none';
-          setAuthMsg('Entre com sua conta Google para acessar.');
-          setStatus('Aguardando login', 'warn');
-          detach(); clearTable();
+    function isAuthed() { return mode === 'open' || (auth && auth.currentUser && allowed.indexOf((auth.currentUser.email || '').toLowerCase()) >= 0); }
+    function canWrite() { return !!db && isAuthed(); }
+
+    function makeTable(section) {
+      var node = section.getAttribute('data-node');
+      var base = 'danfeDb/' + node;
+      var state = { columns: {}, rows: {} };
+      var lastSig = '';
+      var refs = {};
+      var q = function (sel) { return section.querySelector(sel); };
+      var elEmpty = q('.db-empty'), elWrap = q('.db-table-wrap'), elTable = q('.db-table'), elOnline = q('.db-online');
+
+      function byOrder(obj) {
+        return Object.keys(obj || {}).map(function (id) { var v = obj[id] || {}; return { id: id, name: v.name || '', order: (typeof v.order === 'number' ? v.order : 0), cells: v.cells || {} }; })
+          .sort(function (a, b) { return a.order - b.order || (a.id < b.id ? -1 : 1); });
+      }
+      function nextOrder(obj) { var m = -1; Object.keys(obj || {}).forEach(function (k) { var o = obj[k] && obj[k].order; if (typeof o === 'number' && o > m) m = o; }); return m + 1; }
+
+      function render() {
+        if (!db || (mode === 'restricted' && !(auth && auth.currentUser))) {
+          if (elEmpty) { elEmpty.style.display = 'block'; elEmpty.textContent = !db ? 'Carregando…' : 'Entre com o Google para acessar.'; }
+          if (elWrap) elWrap.style.display = 'none'; return;
         }
+        if (mode === 'restricted' && !isAuthed()) {
+          if (elEmpty) { elEmpty.style.display = 'block'; elEmpty.textContent = 'Seu e-mail não tem acesso a esta base.'; }
+          if (elWrap) elWrap.style.display = 'none'; return;
+        }
+        if (elEmpty) elEmpty.style.display = 'none';
+        if (elWrap) elWrap.style.display = 'block';
+        var cols = byOrder(state.columns), rows = byOrder(state.rows);
+        var thead = elTable.querySelector('thead'), tbody = elTable.querySelector('tbody');
+        var sig = cols.map(function (c) { return c.id; }).join(',') + '|' + rows.map(function (r) { return r.id; }).join(',');
+        if (sig !== lastSig) {
+          var htr = '<tr>';
+          cols.forEach(function (c) { htr += '<th><input class="db-colname" data-col="' + c.id + '" value="' + esc(c.name) + '" placeholder="Coluna" /><button class="db-del-col" data-col="' + c.id + '" title="Excluir coluna">\u00d7</button></th>'; });
+          htr += '<th class="db-addcol-th"><button class="db-addcol" title="Adicionar coluna" type="button">+</button></th></tr>';
+          thead.innerHTML = htr;
+          var html = '';
+          rows.forEach(function (r) {
+            html += '<tr data-row="' + r.id + '">';
+            cols.forEach(function (c) { var v = (r.cells && r.cells[c.id] != null) ? r.cells[c.id] : ''; html += '<td><input class="db-cell" data-row="' + r.id + '" data-col="' + c.id + '" value="' + esc(v) + '" placeholder="—" /></td>'; });
+            html += '<td class="db-actions-col"><button class="db-del-row" data-row="' + r.id + '" title="Excluir linha" type="button">Del</button></td></tr>';
+          });
+          html += '<tr class="db-newrow"><td colspan="' + (cols.length + 1) + '"><button class="db-newbtn" type="button">+ Novo</button></td></tr>';
+          tbody.innerHTML = html;
+          lastSig = sig;
+        } else {
+          rows.forEach(function (r) { cols.forEach(function (c) { var inp = tbody.querySelector('input.db-cell[data-row="' + r.id + '"][data-col="' + c.id + '"]'); if (inp && inp !== document.activeElement) { var v = (r.cells && r.cells[c.id] != null) ? String(r.cells[c.id]) : ''; if (inp.value !== v) inp.value = v; } }); });
+          cols.forEach(function (c) { var inp = thead.querySelector('input.db-colname[data-col="' + c.id + '"]'); if (inp && inp !== document.activeElement && inp.value !== String(c.name)) inp.value = c.name; });
+        }
+      }
+
+      function detach() { Object.keys(refs).forEach(function (k) { try { refs[k].off(); } catch (e) {} }); refs = {}; }
+      function start() {
+        if (!db) return;
+        detach();
+        refs.conn = db.ref('.info/connected');
+        refs.pres = db.ref(base + '/presence');
+        refs.conn.on('value', function (s) {
+          if (s.val() === true) { setStatusAll('Conectado', 'ok'); var mine = refs.pres.push(); mine.onDisconnect().remove(); mine.set(true); }
+          else { setStatusAll('Reconectando…', 'warn'); }
+        });
+        refs.pres.on('value', function (s) { var n = s.numChildren(); if (elOnline) elOnline.textContent = n > 0 ? ('\u00b7 ' + (n === 1 ? '1 online' : n + ' online')) : ''; });
+        var onErr = function () { setStatusAll('Sem permissão — confira as regras/e-mails', 'err'); };
+        refs.cols = db.ref(base + '/columns');
+        refs.rows = db.ref(base + '/rows');
+        refs.cols.on('value', function (s) { state.columns = s.val() || {}; render(); }, onErr);
+        refs.rows.on('value', function (s) { state.rows = s.val() || {}; render(); }, onErr);
+      }
+      function stop() { detach(); state = { columns: {}, rows: {} }; lastSig = ''; render(); }
+
+      function addRow() { if (!canWrite()) { alert('Sem permissão de escrita.'); return; } db.ref(base + '/rows').push().set({ order: nextOrder(state.rows), cells: {} }); }
+      function addCol() { if (!canWrite()) { alert('Sem permissão de escrita.'); return; } db.ref(base + '/columns').push().set({ name: '', order: nextOrder(state.columns) }); }
+
+      section.addEventListener('change', function (e) {
+        var t = e.target; if (!t.classList || !canWrite()) return;
+        if (t.classList.contains('db-cell')) db.ref(base + '/rows/' + t.dataset.row + '/cells/' + t.dataset.col).set(t.value);
+        else if (t.classList.contains('db-colname')) db.ref(base + '/columns/' + t.dataset.col + '/name').set(t.value);
       });
+      section.addEventListener('click', function (e) {
+        var t = e.target; if (!t.classList) return;
+        if (t.classList.contains('db-del-row')) { if (canWrite()) db.ref(base + '/rows/' + t.dataset.row).remove(); return; }
+        if (t.classList.contains('db-del-col')) { if (canWrite()) db.ref(base + '/columns/' + t.dataset.col).remove(); return; }
+        if (t.closest && t.closest('.db-addcol')) { addCol(); return; }
+        if (t.closest && t.closest('.db-newbtn')) { addRow(); return; }
+      });
+
+      return { start: start, stop: stop, render: render };
     }
 
     function signIn() {
-      if (!auth) { alert('Aguarde a conexão automática ou clique em Aplicar.'); return; }
+      if (!auth) { alert('Aguarde a conexão automática.'); return; }
       var provider = new firebase.auth.GoogleAuthProvider();
       auth.signInWithPopup(provider).catch(function (err) {
         if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request' || err.code === 'auth/operation-not-supported-in-this-environment')) {
           try { auth.signInWithRedirect(provider); return; } catch (e) {}
         }
-        setAuthMsg('Falha no login: ' + (err && err.message ? err.message : 'tente abrir em uma aba do navegador.'), 'err');
+        setAuthMsgAll('Falha no login: ' + (err && err.message ? err.message : err), 'err');
       });
     }
     function signOutUser() { if (auth) auth.signOut(); }
 
-    function detach() {
-      Object.keys(refs).forEach(function (k) { try { refs[k].off(); } catch (e) {} });
-      refs = {};
-    }
-
-    function subscribe() {
-      if (!db) return;
-      detach();
-      refs.cols = db.ref(base + '/columns');
-      refs.rows = db.ref(base + '/rows');
-      refs.pres = db.ref(base + '/presence');
-      refs.conn = db.ref('.info/connected');
-
-      refs.conn.on('value', function (s) {
-        if (s.val() === true) {
-          setStatus('Conectado', 'ok');
-          var mine = refs.pres.push();
-          mine.onDisconnect().remove();
-          mine.set(true);
-        } else { setStatus('Reconectando…', 'warn'); }
+    function wireAuth() {
+      if (authWired || !auth) return; authWired = true;
+      auth.onAuthStateChanged(function (user) {
+        if (mode !== 'restricted') return;
+        if (user) {
+          var email = (user.email || '').toLowerCase();
+          var ok = allowed.length > 0 && allowed.indexOf(email) >= 0;
+          setSignedInUI(true);
+          if (ok) { setAuthMsgAll('Conectado como ' + user.email, 'ok'); setStatusAll('Conectando…', 'warn'); tables.forEach(function (t) { t.start(); }); }
+          else { setAuthMsgAll('O e-mail ' + (user.email || '') + ' não está autorizado.', 'err'); setStatusAll('Sem acesso', 'err'); tables.forEach(function (t) { t.stop(); }); }
+        } else {
+          setSignedInUI(false); setAuthMsgAll('Entre com sua conta Google para acessar.'); setStatusAll('Aguardando login', 'warn'); tables.forEach(function (t) { t.stop(); });
+        }
       });
-      refs.pres.on('value', function (s) {
-        var n = s.numChildren(), o = el('dbOnline');
-        if (o) o.textContent = n > 0 ? (n === 1 ? '1 pessoa online' : n + ' pessoas online') : '';
-      });
-      var onErr = function (e) { setStatus('Sem permissão — verifique as regras e os e-mails', 'err'); };
-      refs.cols.on('value', function (s) { state.columns = s.val() || {}; render(); }, onErr);
-      refs.rows.on('value', function (s) { state.rows = s.val() || {}; render(); }, onErr);
     }
 
-    function canWrite() { return !!db && !!base && (mode === 'open' || (auth && auth.currentUser && allowed.indexOf((auth.currentUser.email || '').toLowerCase()) >= 0)); }
-
-    function sortedCols() {
-      return Object.keys(state.columns).map(function (id) {
-        var c = state.columns[id] || {};
-        return { id: id, name: c.name || '', order: c.order || 0 };
-      }).sort(function (a, b) { return a.order - b.order; });
-    }
-    function sortedRows() {
-      return Object.keys(state.rows).map(function (id) {
-        var r = state.rows[id] || {};
-        return { id: id, order: r.order || 0, cells: r.cells || {} };
-      }).sort(function (a, b) { return a.order - b.order; });
-    }
-    function esc(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function render() {
-      var cols = sortedCols(), rows = sortedRows();
-      var empty = el('dbEmpty'), wrap = el('dbTableWrap');
-      if (!db || (mode === 'restricted' && !(auth && auth.currentUser))) {
-        if (empty) { empty.style.display = 'block'; if (!db) empty.textContent = 'Conecte-se para carregar a tabela compartilhada.'; }
-        if (wrap) wrap.style.display = 'none';
-        return;
-      }
-      if (cols.length === 0 && rows.length === 0) {
-        if (empty) { empty.style.display = 'block'; empty.textContent = 'Tabela vazia. Use “＋ Coluna” e “＋ Linha” para começar.'; }
-        if (wrap) wrap.style.display = 'none';
-        return;
-      }
-      if (empty) empty.style.display = 'none';
-      if (wrap) wrap.style.display = 'block';
-
-      var table = el('dbTable');
-      var thead = table.querySelector('thead');
-      var tbody = table.querySelector('tbody');
-      var sig = cols.map(function (c) { return c.id; }).join(',') + '|' + rows.map(function (r) { return r.id; }).join(',');
-
-      if (sig !== lastSig) {
-        var htr = '<tr>';
-        cols.forEach(function (c) {
-          htr += '<th><input class="db-colname" data-col="' + c.id + '" value="' + esc(c.name) + '" placeholder="Coluna" /><button class="db-del-col" data-col="' + c.id + '" title="Excluir coluna">×</button></th>';
-        });
-        htr += '<th class="db-actions-col"></th></tr>';
-        thead.innerHTML = htr;
-
-        var html = '';
-        rows.forEach(function (r) {
-          html += '<tr data-row="' + r.id + '">';
-          cols.forEach(function (c) {
-            var v = (r.cells && r.cells[c.id] != null) ? r.cells[c.id] : '';
-            html += '<td><input class="db-cell" data-row="' + r.id + '" data-col="' + c.id + '" value="' + esc(v) + '" /></td>';
-          });
-          html += '<td class="db-actions-col"><button class="db-del-row" data-row="' + r.id + '" title="Excluir linha">🗑</button></td></tr>';
-        });
-        tbody.innerHTML = html;
-        lastSig = sig;
+    function connect() {
+      if (typeof firebase === 'undefined') { setStatusAll('SDK do Firebase não carregou (sem internet?)', 'err'); return; }
+      var cfg = HARDCODED_CONFIG;
+      if (!cfg || !cfg.databaseURL) { setStatusAll('Config inválida (falta databaseURL)', 'err'); return; }
+      mode = getMode();
+      allowed = currentEmails();
+      try { localStorage.setItem(LS_MODE, mode); localStorage.setItem(LS_EMAILS, el('dbEmailsInput') ? el('dbEmailsInput').value : ''); } catch (e) {}
+      try { app = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(cfg); } catch (e) { setStatusAll('Erro ao iniciar Firebase', 'err'); return; }
+      db = firebase.database(app); auth = firebase.auth(app);
+      if (mode === 'open') {
+        showAuthBars(false); setStatusAll('Conectando…', 'warn');
+        tables.forEach(function (t) { t.start(); });
       } else {
-        rows.forEach(function (r) {
-          cols.forEach(function (c) {
-            var inp = tbody.querySelector('input.db-cell[data-row="' + r.id + '"][data-col="' + c.id + '"]');
-            if (inp && inp !== document.activeElement) {
-              var v = (r.cells && r.cells[c.id] != null) ? String(r.cells[c.id]) : '';
-              if (inp.value !== v) inp.value = v;
-            }
-          });
-        });
-        cols.forEach(function (c) {
-          var inp = thead.querySelector('input.db-colname[data-col="' + c.id + '"]');
-          if (inp && inp !== document.activeElement && inp.value !== String(c.name)) inp.value = c.name;
-        });
+        showAuthBars(true); setStatusAll('Aguardando login', 'warn');
+        wireAuth();
+        try { auth.getRedirectResult().catch(function () {}); } catch (e) {}
+        tables.forEach(function (t) { t.render(); });
       }
     }
 
-    function nextOrder(obj) {
-      var max = 0;
-      Object.keys(obj || {}).forEach(function (k) { var o = (obj[k] && obj[k].order) || 0; if (o > max) max = o; });
-      return max + 1;
+    function loadSaved() {
+      var savedMode = null, savedEmails = null;
+      try { savedMode = localStorage.getItem(LS_MODE); savedEmails = localStorage.getItem(LS_EMAILS); } catch (e) {}
+      var useMode = (HARDCODED_MODE != null) ? HARDCODED_MODE : savedMode;
+      var useEmails = (HARDCODED_EMAILS != null) ? HARDCODED_EMAILS : savedEmails;
+      if (useEmails && el('dbEmailsInput')) el('dbEmailsInput').value = useEmails;
+      if (useMode) { var r = document.querySelector('input[name="dbMode"][value="' + useMode + '"]'); if (r) r.checked = true; }
+      syncModeUI();
     }
 
-    document.addEventListener('change', function (e) {
-      var t = e.target; if (!t.classList) return;
-      if (t.name === 'dbMode') { syncModeUI(); return; }
-      if (!canWrite()) return;
-      if (t.classList.contains('db-cell')) db.ref(base + '/rows/' + t.dataset.row + '/cells/' + t.dataset.col).set(t.value);
-      else if (t.classList.contains('db-colname')) db.ref(base + '/columns/' + t.dataset.col + '/name').set(t.value);
-    });
-    document.addEventListener('input', function (e) {
-      if (e.target && e.target.id === 'dbEmailsInput') updateRulesOut();
-    });
-    document.addEventListener('click', function (e) {
-      var t = e.target; if (!t.classList) return;
-      if (t.classList.contains('db-del-row')) { if (canWrite()) db.ref(base + '/rows/' + t.dataset.row).remove(); }
-      else if (t.classList.contains('db-del-col')) { if (canWrite()) db.ref(base + '/columns/' + t.dataset.col).remove(); }
-    });
-
-    var cb = el('dbConnectBtn'); if (cb) cb.addEventListener('click', function () { connect(); });
-    var si = el('dbSignIn'); if (si) si.addEventListener('click', signIn);
-    var so = el('dbSignOut'); if (so) so.addEventListener('click', signOutUser);
+    qsa('.db-wrap[data-node]').forEach(function (s) { tables.push(makeTable(s)); });
+    document.addEventListener('change', function (e) { if (e.target && e.target.name === 'dbMode') syncModeUI(); });
+    document.addEventListener('input', function (e) { if (e.target && e.target.id === 'dbEmailsInput') updateRulesOut(); });
+    var ap = el('dbApply'); if (ap) ap.addEventListener('click', connect);
     var cr = el('dbCopyRules'); if (cr) cr.addEventListener('click', function () {
       var txt = buildRules();
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { cr.textContent = 'Copiado!'; setTimeout(function () { cr.textContent = 'Copiar regras'; }, 1500); });
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { cr.textContent = 'Copiado!'; setTimeout(function () { cr.textContent = 'Copiar regras'; }, 1500); }); }
     });
-    var ar = el('dbAddRow'); if (ar) ar.addEventListener('click', function () {
-      if (!canWrite()) { alert('Você precisa estar conectado e autorizado para editar.'); return; }
-      db.ref(base + '/rows').push().set({ order: nextOrder(state.rows), cells: {} });
-    });
-    var ac = el('dbAddCol'); if (ac) ac.addEventListener('click', function () {
-      if (!canWrite()) { alert('Você precisa estar conectado e autorizado para editar.'); return; }
-      db.ref(base + '/columns').push().set({ name: 'Coluna', order: nextOrder(state.columns) });
-    });
+    qsa('.db-signin').forEach(function (b) { b.addEventListener('click', signIn); });
+    qsa('.db-signout').forEach(function (b) { b.addEventListener('click', signOutUser); });
 
-    var saved = loadSaved();
-    if (saved) { connect(saved); var box = el('dbConfigBox'); if (box) box.open = false; }
+    loadSaved();
+    connect();
   })();
   </script>
 </body>
