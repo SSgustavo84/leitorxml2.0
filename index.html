@@ -632,6 +632,44 @@
     .db-newrow td { padding:0; background:transparent !important; }
     .db-newbtn { display:flex; align-items:center; gap:8px; width:100%; background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:14px; padding:10px 12px; text-align:left; }
     .db-newbtn:hover { background:rgba(255,255,255,0.03); color:var(--text); }
+    /* ---- Tipos de coluna / seleção / popovers ---- */
+    .db-colhead { display:flex; align-items:center; gap:4px; padding-right:4px; }
+    .db-coltype { font-size:11px; color:rgba(255,255,255,0.4); min-width:16px; text-align:center; flex:0 0 auto; }
+    .db-col-menu { background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:15px; line-height:1; padding:2px 5px; border-radius:6px; opacity:0; transition:opacity .12s ease; flex:0 0 auto; }
+    .db-table thead th:hover .db-col-menu { opacity:1; }
+    .db-col-menu:hover { color:var(--text); background:rgba(255,255,255,0.06); }
+    .db-table input[type=date] { color-scheme:dark; }
+    .db-td-check { text-align:center; }
+    .db-check { width:16px; height:16px; accent-color:var(--accent); cursor:pointer; }
+    .db-pill { display:inline-block; padding:2px 9px; border-radius:20px; font-size:12.5px; color:#f1f1f1; line-height:1.5; white-space:nowrap; }
+    .db-ph { color:rgba(255,255,255,0.28); font-size:13px; }
+    .db-select-cell { min-height:37px; padding:6px 12px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; cursor:pointer; }
+    .db-select-cell:hover { background:rgba(255,255,255,0.03); }
+    .db-select-cell:focus { outline:1.5px solid var(--accent); outline-offset:-1.5px; }
+
+    .db-pop { position:fixed; z-index:9999; background:#242424; border:1px solid rgba(255,255,255,0.14); border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.5); min-width:224px; max-width:290px; padding:8px; max-height:70vh; overflow:auto; }
+    .db-pop-body { display:flex; flex-direction:column; gap:4px; }
+    .db-pop-h { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding:6px 6px 2px; }
+    .db-type-row { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+    .db-type-btn { display:flex; align-items:center; gap:6px; background:transparent; border:1px solid var(--border); border-radius:8px; padding:6px 8px; color:var(--text); cursor:pointer; font-size:13px; text-align:left; }
+    .db-type-btn:hover { background:rgba(255,255,255,0.05); }
+    .db-type-btn.active { border-color:var(--accent); background:rgba(94,159,232,0.12); }
+    .db-optpick { display:flex; align-items:center; justify-content:space-between; gap:8px; background:transparent; border:0; border-radius:8px; padding:5px 8px; cursor:pointer; }
+    .db-optpick:hover { background:rgba(255,255,255,0.06); }
+    .db-optmark { color:var(--accent); font-size:13px; width:14px; flex:0 0 auto; text-align:center; }
+    .db-pop-clear, .db-pop-del { background:transparent; border:0; border-radius:8px; padding:7px 8px; text-align:left; cursor:pointer; color:var(--muted); font-size:13px; }
+    .db-pop-clear:hover { background:rgba(255,255,255,0.06); }
+    .db-pop-del { color:var(--red); margin-top:2px; }
+    .db-pop-del:hover { background:var(--red-soft); }
+    .db-pop-add { padding:4px 2px 2px; }
+    .db-pop-input, .db-opt-name { width:100%; background:#141414; border:1px solid var(--border); border-radius:8px; padding:6px 9px; color:var(--text); font-size:13px; }
+    .db-opt-list { display:flex; flex-direction:column; gap:3px; }
+    .db-opt-row { display:flex; align-items:center; gap:6px; position:relative; flex-wrap:wrap; }
+    .db-opt-row .db-opt-name { flex:1; min-width:80px; }
+    .db-swatch { width:18px; height:18px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); cursor:pointer; flex:0 0 auto; padding:0; }
+    .db-opt-del { background:transparent; border:0; color:var(--muted); cursor:pointer; font-size:16px; padding:2px 6px; border-radius:6px; flex:0 0 auto; }
+    .db-opt-del:hover { color:var(--red); background:var(--red-soft); }
+    .db-swatches { display:flex; gap:5px; flex-wrap:wrap; width:100%; padding:4px 0 2px 24px; }
 
 
     /* ===== Comparação ===== */
@@ -2513,205 +2551,240 @@
       messagingSenderId: "318919378915",
       appId: "1:318919378915:web:234116a6675abe33ebc2d6"
     };
-    var HARDCODED_MODE = null;   // 'open' ou 'restricted' para fixar o modo de acesso
-    var HARDCODED_EMAILS = null; // ex.: 'a@x.com, b@y.com' para fixar a lista de e-mails
+    var HARDCODED_MODE = null;
+    var HARDCODED_EMAILS = null;
 
     var el = function (id) { return document.getElementById(id); };
     var qsa = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
     var app = null, db = null, auth = null, mode = 'open', allowed = [], authWired = false;
     var tables = [];
 
-    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    var COLORS = { gray:'rgba(151,154,155,0.30)', brown:'rgba(147,114,100,0.38)', orange:'rgba(222,146,85,0.38)', yellow:'rgba(221,191,102,0.38)', green:'rgba(114,188,143,0.38)', blue:'rgba(94,159,232,0.38)', purple:'rgba(157,120,220,0.40)', pink:'rgba(226,120,180,0.38)', red:'rgba(233,115,102,0.42)' };
+    var PALETTE = ['gray','brown','orange','yellow','green','blue','purple','pink','red'];
+    function colorBg(id) { return COLORS[id] || COLORS.gray; }
+    var TYPES = [['text','Texto','Aa'],['number','N\u00famero','#'],['select','Sele\u00e7\u00e3o','\u25be'],['multi','Multi-sele\u00e7\u00e3o','\u2263'],['checkbox','Caixa','\u2713'],['date','Data','\ud83d\udcc5']];
+    function typeIcon(t) { for (var i=0;i<TYPES.length;i++){ if(TYPES[i][0]===t) return TYPES[i][2]; } return 'Aa'; }
+    function typeLabel(t) { for (var i=0;i<TYPES.length;i++){ if(TYPES[i][0]===t) return TYPES[i][1]; } return 'Texto'; }
+
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function getMode() { var r = document.querySelector('input[name="dbMode"]:checked'); return r ? r.value : 'open'; }
-    function parseEmails(str) { return String(str || '').split(/[\n,;]+/).map(function (e) { return e.trim().toLowerCase(); }).filter(Boolean); }
+    function parseEmails(str) { return String(str||'').split(/[\n,;]+/).map(function(e){return e.trim().toLowerCase();}).filter(Boolean); }
     function currentEmails() { return parseEmails(el('dbEmailsInput') ? el('dbEmailsInput').value : ''); }
 
     function buildRules() {
       var cond;
       if (getMode() === 'restricted') {
         var list = currentEmails();
-        var checks = list.length ? list.map(function (e) { return "auth.token.email == '" + e + "'"; }).join(' || ') : 'false';
+        var checks = list.length ? list.map(function(e){ return "auth.token.email == '" + e + "'"; }).join(' || ') : 'false';
         cond = "auth != null && auth.token.email_verified == true && (" + checks + ")";
-      } else {
-        cond = 'true';
-      }
-      var rules = { rules: { danfeDb: { '.read': cond, '.write': cond } } };
-      return JSON.stringify(rules, null, 2);
+      } else { cond = 'true'; }
+      return JSON.stringify({ rules: { danfeDb: { '.read': cond, '.write': cond } } }, null, 2);
     }
     function updateRulesOut() { var o = el('dbRulesOut'); if (o) o.textContent = buildRules(); }
-    function syncModeUI() { var w = el('dbEmailsWrap'); if (w) w.style.display = (getMode() === 'restricted') ? 'block' : 'none'; updateRulesOut(); }
+    function syncModeUI() { var w = el('dbEmailsWrap'); if (w) w.style.display = (getMode()==='restricted') ? 'block' : 'none'; updateRulesOut(); }
 
-    function setStatusAll(text, cls) {
-      qsa('.db-status-text').forEach(function (t) { t.textContent = text; });
-      qsa('.db-dot').forEach(function (d) { d.className = 'db-dot' + (cls ? ' ' + cls : ''); });
-    }
-    function setAuthMsgAll(text, cls) {
-      qsa('.db-auth-msg').forEach(function (m) { m.textContent = text; m.className = 'db-auth-msg' + (cls ? ' ' + cls : ''); });
-    }
-    function showAuthBars(show) { qsa('.db-authbar').forEach(function (b) { b.style.display = show ? 'flex' : 'none'; }); }
-    function setSignedInUI(user) {
-      qsa('.db-signin').forEach(function (b) { b.style.display = user ? 'none' : 'inline-flex'; });
-      qsa('.db-signout').forEach(function (b) { b.style.display = user ? 'inline-flex' : 'none'; });
-    }
-
-    function isAuthed() { return mode === 'open' || (auth && auth.currentUser && allowed.indexOf((auth.currentUser.email || '').toLowerCase()) >= 0); }
+    function setStatusAll(text, cls) { qsa('.db-status-text').forEach(function(t){t.textContent=text;}); qsa('.db-dot').forEach(function(d){d.className='db-dot'+(cls?' '+cls:'');}); }
+    function setAuthMsgAll(text, cls) { qsa('.db-auth-msg').forEach(function(m){m.textContent=text;m.className='db-auth-msg'+(cls?' '+cls:'');}); }
+    function showAuthBars(show) { qsa('.db-authbar').forEach(function(b){b.style.display=show?'flex':'none';}); }
+    function setSignedInUI(user) { qsa('.db-signin').forEach(function(b){b.style.display=user?'none':'inline-flex';}); qsa('.db-signout').forEach(function(b){b.style.display=user?'inline-flex':'none';}); }
+    function isAuthed() { return mode==='open' || (auth && auth.currentUser && allowed.indexOf((auth.currentUser.email||'').toLowerCase())>=0); }
     function canWrite() { return !!db && isAuthed(); }
+
+    /* ---- Popover global ---- */
+    var POP = { el:null, open:false, owner:null, builder:null, anchor:null };
+    function ensurePop() { if (!POP.el) { POP.el = document.createElement('div'); POP.el.className='db-pop'; POP.el.style.display='none'; document.body.appendChild(POP.el); } return POP.el; }
+    function positionPop() { if (!POP.anchor) return; var pop=POP.el; var r=POP.anchor.getBoundingClientRect(); pop.style.display='block'; var pw=pop.offsetWidth, ph=pop.offsetHeight; var left=r.left, top=r.bottom+4; if(left+pw>window.innerWidth-8) left=window.innerWidth-8-pw; if(top+ph>window.innerHeight-8) top=Math.max(8, r.top-ph-4); pop.style.left=Math.max(8,left)+'px'; pop.style.top=Math.max(8,top)+'px'; }
+    function renderPop() { if(!POP.open||!POP.builder) return; POP.el.innerHTML=''; POP.builder(POP.el); }
+    function openPop(anchor, owner, builder) { ensurePop(); POP.owner=owner; POP.builder=builder; POP.anchor=anchor; POP.open=true; renderPop(); positionPop(); }
+    function closePop() { if(POP.el){ POP.el.style.display='none'; POP.el.innerHTML=''; } POP.open=false; POP.owner=null; POP.builder=null; POP.anchor=null; }
+    document.addEventListener('mousedown', function(e){ if(POP.open && POP.el && !POP.el.contains(e.target) && (!POP.anchor || !POP.anchor.contains(e.target))) closePop(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePop(); });
 
     function makeTable(section) {
       var node = section.getAttribute('data-node');
       var base = 'danfeDb/' + node;
-      var state = { columns: {}, rows: {} };
+      var state = { columns:{}, rows:{} };
       var lastSig = '';
       var refs = {};
-      var q = function (sel) { return section.querySelector(sel); };
-      var elEmpty = q('.db-empty'), elWrap = q('.db-table-wrap'), elTable = q('.db-table'), elOnline = q('.db-online');
+      var q = function(sel){ return section.querySelector(sel); };
+      var elEmpty=q('.db-empty'), elWrap=q('.db-table-wrap'), elTable=q('.db-table'), elOnline=q('.db-online');
 
-      function byOrder(obj) {
-        return Object.keys(obj || {}).map(function (id) { var v = obj[id] || {}; return { id: id, name: v.name || '', order: (typeof v.order === 'number' ? v.order : 0), cells: v.cells || {} }; })
-          .sort(function (a, b) { return a.order - b.order || (a.id < b.id ? -1 : 1); });
+      function byOrder(obj) { return Object.keys(obj||{}).map(function(id){ var v=obj[id]||{}; return { id:id, name:v.name||'', order:(typeof v.order==='number'?v.order:0), type:v.type||'text', options:v.options||{}, cells:v.cells||{} }; }).sort(function(a,b){ return a.order-b.order||(a.id<b.id?-1:1); }); }
+      function nextOrder(obj) { var m=-1; Object.keys(obj||{}).forEach(function(k){ var o=obj[k]&&obj[k].order; if(typeof o==='number'&&o>m) m=o; }); return m+1; }
+      function optionsOf(col) { var o=(col&&col.options)||{}; return Object.keys(o).map(function(id){ var v=o[id]||{}; return { id:id, name:v.name||'', color:v.color||'gray', order:(typeof v.order==='number'?v.order:0) }; }).sort(function(a,b){ return a.order-b.order||(a.id<b.id?-1:1); }); }
+      function optSig(c) { if(c.type!=='select'&&c.type!=='multi') return ''; var o=c.options||{}; return Object.keys(o).map(function(id){ var v=o[id]||{}; return id+'~'+(v.name||'')+'~'+(v.color||'')+'~'+(v.order||0); }).sort().join(';'); }
+      function pill(o){ return '<span class="db-pill" style="background:'+colorBg(o.color)+'">'+esc(o.name||' ')+'</span>'; }
+      function selectInner(col, val) {
+        var opts=optionsOf(col), byId={}; opts.forEach(function(o){ byId[o.id]=o; });
+        if(col.type==='multi'){ var ids=(val&&typeof val==='object')?Object.keys(val).filter(function(k){return val[k];}):[]; var ordered=opts.filter(function(o){return ids.indexOf(o.id)>=0;}); return ordered.length?ordered.map(pill).join(' '):'<span class="db-ph">Vazio</span>'; }
+        var o=(val&&typeof val!=='object')?byId[val]:null; return o?pill(o):'<span class="db-ph">Vazio</span>';
       }
-      function nextOrder(obj) { var m = -1; Object.keys(obj || {}).forEach(function (k) { var o = obj[k] && obj[k].order; if (typeof o === 'number' && o > m) m = o; }); return m + 1; }
 
       function render() {
-        if (!db || (mode === 'restricted' && !(auth && auth.currentUser))) {
-          if (elEmpty) { elEmpty.style.display = 'block'; elEmpty.textContent = !db ? 'Carregando…' : 'Entre com o Google para acessar.'; }
-          if (elWrap) elWrap.style.display = 'none'; return;
-        }
-        if (mode === 'restricted' && !isAuthed()) {
-          if (elEmpty) { elEmpty.style.display = 'block'; elEmpty.textContent = 'Seu e-mail não tem acesso a esta base.'; }
-          if (elWrap) elWrap.style.display = 'none'; return;
-        }
-        if (elEmpty) elEmpty.style.display = 'none';
-        if (elWrap) elWrap.style.display = 'block';
-        var cols = byOrder(state.columns), rows = byOrder(state.rows);
-        var thead = elTable.querySelector('thead'), tbody = elTable.querySelector('tbody');
-        var sig = cols.map(function (c) { return c.id; }).join(',') + '|' + rows.map(function (r) { return r.id; }).join(',');
-        if (sig !== lastSig) {
-          var htr = '<tr>';
-          cols.forEach(function (c) { htr += '<th><input class="db-colname" data-col="' + c.id + '" value="' + esc(c.name) + '" placeholder="Coluna" /><button class="db-del-col" data-col="' + c.id + '" title="Excluir coluna">\u00d7</button></th>'; });
-          htr += '<th class="db-addcol-th"><button class="db-addcol" title="Adicionar coluna" type="button">+</button></th></tr>';
-          thead.innerHTML = htr;
-          var html = '';
-          rows.forEach(function (r) {
-            html += '<tr data-row="' + r.id + '">';
-            cols.forEach(function (c) { var v = (r.cells && r.cells[c.id] != null) ? r.cells[c.id] : ''; html += '<td><input class="db-cell" data-row="' + r.id + '" data-col="' + c.id + '" value="' + esc(v) + '" placeholder="—" /></td>'; });
-            html += '<td class="db-actions-col"><button class="db-del-row" data-row="' + r.id + '" title="Excluir linha" type="button">Del</button></td></tr>';
+        if (!db || (mode==='restricted' && !(auth&&auth.currentUser))) { if(elEmpty){elEmpty.style.display='block';elEmpty.textContent=!db?'Carregando\u2026':'Entre com o Google para acessar.';} if(elWrap)elWrap.style.display='none'; return; }
+        if (mode==='restricted' && !isAuthed()) { if(elEmpty){elEmpty.style.display='block';elEmpty.textContent='Seu e-mail n\u00e3o tem acesso a esta base.';} if(elWrap)elWrap.style.display='none'; return; }
+        if(elEmpty) elEmpty.style.display='none';
+        if(elWrap) elWrap.style.display='block';
+        var cols=byOrder(state.columns), rows=byOrder(state.rows);
+        var thead=elTable.querySelector('thead'), tbody=elTable.querySelector('tbody');
+        var sig = cols.map(function(c){ return c.id+':'+(c.type||'text')+':'+optSig(c); }).join('|')+'||'+rows.map(function(r){ return r.id; }).join(',');
+        if(sig!==lastSig){ buildStructure(cols,rows,thead,tbody); lastSig=sig; }
+        updateValues(cols,rows,thead,tbody);
+        if(POP.open && POP.owner===section && POP.builder && !POP.el.contains(document.activeElement)) renderPop();
+      }
+
+      function buildStructure(cols, rows, thead, tbody) {
+        var htr='<tr>';
+        cols.forEach(function(c){ htr+='<th data-col="'+c.id+'"><div class="db-colhead"><span class="db-coltype" title="'+esc(typeLabel(c.type))+'">'+typeIcon(c.type)+'</span><input class="db-colname" data-col="'+c.id+'" value="'+esc(c.name)+'" placeholder="Coluna"/><button class="db-col-menu" data-col="'+c.id+'" title="Configurar coluna" type="button">\u22ef</button></div></th>'; });
+        htr+='<th class="db-addcol-th"><button class="db-addcol" type="button" title="Adicionar coluna">+</button></th></tr>';
+        thead.innerHTML=htr;
+        var html='';
+        rows.forEach(function(r){
+          html+='<tr data-row="'+r.id+'">';
+          cols.forEach(function(c){
+            var type=c.type||'text';
+            if(type==='checkbox') html+='<td class="db-td-check"><input type="checkbox" class="db-check" data-row="'+r.id+'" data-col="'+c.id+'"/></td>';
+            else if(type==='select'||type==='multi') html+='<td><div class="db-select-cell" data-row="'+r.id+'" data-col="'+c.id+'" tabindex="0"></div></td>';
+            else if(type==='date') html+='<td><input class="db-cell" type="date" data-row="'+r.id+'" data-col="'+c.id+'"/></td>';
+            else if(type==='number') html+='<td><input class="db-cell" data-kind="number" inputmode="decimal" data-row="'+r.id+'" data-col="'+c.id+'" placeholder="\u2014"/></td>';
+            else html+='<td><input class="db-cell" data-row="'+r.id+'" data-col="'+c.id+'" placeholder="\u2014"/></td>';
           });
-          html += '<tr class="db-newrow"><td colspan="' + (cols.length + 1) + '"><button class="db-newbtn" type="button">+ Novo</button></td></tr>';
-          tbody.innerHTML = html;
-          lastSig = sig;
-        } else {
-          rows.forEach(function (r) { cols.forEach(function (c) { var inp = tbody.querySelector('input.db-cell[data-row="' + r.id + '"][data-col="' + c.id + '"]'); if (inp && inp !== document.activeElement) { var v = (r.cells && r.cells[c.id] != null) ? String(r.cells[c.id]) : ''; if (inp.value !== v) inp.value = v; } }); });
-          cols.forEach(function (c) { var inp = thead.querySelector('input.db-colname[data-col="' + c.id + '"]'); if (inp && inp !== document.activeElement && inp.value !== String(c.name)) inp.value = c.name; });
-        }
-      }
-
-      function detach() { Object.keys(refs).forEach(function (k) { try { refs[k].off(); } catch (e) {} }); refs = {}; }
-      function start() {
-        if (!db) return;
-        detach();
-        refs.conn = db.ref('.info/connected');
-        refs.pres = db.ref(base + '/presence');
-        refs.conn.on('value', function (s) {
-          if (s.val() === true) { setStatusAll('Conectado', 'ok'); var mine = refs.pres.push(); mine.onDisconnect().remove(); mine.set(true); }
-          else { setStatusAll('Reconectando…', 'warn'); }
+          html+='<td class="db-actions-col"><button class="db-del-row" data-row="'+r.id+'" type="button" title="Excluir linha">Del</button></td></tr>';
         });
-        refs.pres.on('value', function (s) { var n = s.numChildren(); if (elOnline) elOnline.textContent = n > 0 ? ('\u00b7 ' + (n === 1 ? '1 online' : n + ' online')) : ''; });
-        var onErr = function () { setStatusAll('Sem permissão — confira as regras/e-mails', 'err'); };
-        refs.cols = db.ref(base + '/columns');
-        refs.rows = db.ref(base + '/rows');
-        refs.cols.on('value', function (s) { state.columns = s.val() || {}; render(); }, onErr);
-        refs.rows.on('value', function (s) { state.rows = s.val() || {}; render(); }, onErr);
+        html+='<tr class="db-newrow"><td colspan="'+(cols.length+1)+'"><button class="db-newbtn" type="button">+ Novo</button></td></tr>';
+        tbody.innerHTML=html;
       }
-      function stop() { detach(); state = { columns: {}, rows: {} }; lastSig = ''; render(); }
 
-      function addRow() { if (!canWrite()) { alert('Sem permissão de escrita.'); return; } db.ref(base + '/rows').push().set({ order: nextOrder(state.rows), cells: {} }); }
-      function addCol() { if (!canWrite()) { alert('Sem permissão de escrita.'); return; } db.ref(base + '/columns').push().set({ name: '', order: nextOrder(state.columns) }); }
+      function updateValues(cols, rows, thead, tbody) {
+        cols.forEach(function(c){ var inp=thead.querySelector('input.db-colname[data-col="'+c.id+'"]'); if(inp&&inp!==document.activeElement&&inp.value!==String(c.name)) inp.value=c.name; });
+        rows.forEach(function(r){
+          cols.forEach(function(c){
+            var type=c.type||'text';
+            var val=(r.cells&&r.cells[c.id]!=null)?r.cells[c.id]:null;
+            if(type==='checkbox'){ var cb=tbody.querySelector('input.db-check[data-row="'+r.id+'"][data-col="'+c.id+'"]'); if(cb) cb.checked=(val===true); }
+            else if(type==='select'||type==='multi'){ var cell=tbody.querySelector('.db-select-cell[data-row="'+r.id+'"][data-col="'+c.id+'"]'); if(cell) cell.innerHTML=selectInner(c,val); }
+            else { var inp=tbody.querySelector('input.db-cell[data-row="'+r.id+'"][data-col="'+c.id+'"]'); if(inp&&inp!==document.activeElement){ var s=(val==null?'':String(val)); if(inp.value!==s) inp.value=s; } }
+          });
+        });
+      }
 
-      section.addEventListener('change', function (e) {
-        var t = e.target; if (!t.classList || !canWrite()) return;
-        if (t.classList.contains('db-cell')) db.ref(base + '/rows/' + t.dataset.row + '/cells/' + t.dataset.col).set(t.value);
-        else if (t.classList.contains('db-colname')) db.ref(base + '/columns/' + t.dataset.col + '/name').set(t.value);
-      });
-      section.addEventListener('click', function (e) {
-        var t = e.target; if (!t.classList) return;
-        if (t.classList.contains('db-del-row')) { if (canWrite()) db.ref(base + '/rows/' + t.dataset.row).remove(); return; }
-        if (t.classList.contains('db-del-col')) { if (canWrite()) db.ref(base + '/columns/' + t.dataset.col).remove(); return; }
-        if (t.closest && t.closest('.db-addcol')) { addCol(); return; }
-        if (t.closest && t.closest('.db-newbtn')) { addRow(); return; }
-      });
+      function detach() { Object.keys(refs).forEach(function(k){ try{refs[k].off();}catch(e){} }); refs={}; }
+      function start() {
+        if(!db) return; detach();
+        refs.conn=db.ref('.info/connected'); refs.pres=db.ref(base+'/presence');
+        refs.conn.on('value', function(s){ if(s.val()===true){ setStatusAll('Conectado','ok'); var mine=refs.pres.push(); mine.onDisconnect().remove(); mine.set(true);} else setStatusAll('Reconectando\u2026','warn'); });
+        refs.pres.on('value', function(s){ var n=s.numChildren(); if(elOnline) elOnline.textContent=n>0?('\u00b7 '+(n===1?'1 online':n+' online')):''; });
+        var onErr=function(){ setStatusAll('Sem permiss\u00e3o \u2014 confira as regras/e-mails','err'); };
+        refs.cols=db.ref(base+'/columns'); refs.rows=db.ref(base+'/rows');
+        refs.cols.on('value', function(s){ state.columns=s.val()||{}; render(); }, onErr);
+        refs.rows.on('value', function(s){ state.rows=s.val()||{}; render(); }, onErr);
+      }
+      function stop() { detach(); state={columns:{},rows:{}}; lastSig=''; render(); }
 
-      return { start: start, stop: stop, render: render };
-    }
+      function addRow() { if(!canWrite()){alert('Sem permiss\u00e3o de escrita.');return;} db.ref(base+'/rows').push().set({ order:nextOrder(state.rows), cells:{} }); }
+      function addCol() { if(!canWrite()){alert('Sem permiss\u00e3o de escrita.');return;} db.ref(base+'/columns').push().set({ name:'', order:nextOrder(state.columns), type:'text' }); }
+      function repop() { if(POP.open && POP.owner===section) renderPop(); }
 
-    function signIn() {
-      if (!auth) { alert('Aguarde a conexão automática.'); return; }
-      var provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider).catch(function (err) {
-        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-          try { auth.signInWithRedirect(provider); return; } catch (e) {}
+      function buildCellPop(pop, colId, rowId) {
+        var col=state.columns[colId]||{}; var multi=(col.type==='multi');
+        var body=document.createElement('div'); body.className='db-pop-body';
+        var opts=optionsOf(col);
+        var cur=(state.rows[rowId]&&state.rows[rowId].cells)?state.rows[rowId].cells[colId]:null;
+        opts.forEach(function(o){
+          var btn=document.createElement('button'); btn.type='button'; btn.className='db-optpick';
+          var p=document.createElement('span'); p.className='db-pill'; p.style.background=colorBg(o.color); p.textContent=o.name||' ';
+          var mark=document.createElement('span'); mark.className='db-optmark';
+          var selected=multi?!!(cur&&typeof cur==='object'&&cur[o.id]):(cur===o.id);
+          mark.textContent=selected?'\u2713':'';
+          btn.appendChild(p); btn.appendChild(mark);
+          btn.addEventListener('click', function(){ if(!canWrite())return; if(multi){ var isSel=mark.textContent==='\u2713'; var rc=db.ref(base+'/rows/'+rowId+'/cells/'+colId+'/'+o.id); if(isSel){rc.remove();mark.textContent='';} else {rc.set(true);mark.textContent='\u2713';} } else { db.ref(base+'/rows/'+rowId+'/cells/'+colId).set(o.id); closePop(); } });
+          body.appendChild(btn);
+        });
+        if(!multi){ var clr=document.createElement('button'); clr.type='button'; clr.className='db-pop-clear'; clr.textContent='Limpar'; clr.addEventListener('click', function(){ if(canWrite()) db.ref(base+'/rows/'+rowId+'/cells/'+colId).remove(); closePop(); }); body.appendChild(clr); }
+        var addWrap=document.createElement('div'); addWrap.className='db-pop-add';
+        var inp=document.createElement('input'); inp.className='db-pop-input'; inp.placeholder='Nova op\u00e7\u00e3o + Enter';
+        inp.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ var name=inp.value.trim(); if(!name)return; var cnt=optionsOf(col).length; var ref=db.ref(base+'/columns/'+colId+'/options').push(); ref.set({name:name,color:PALETTE[cnt%PALETTE.length],order:nextOrder(col.options)}); if(multi){ db.ref(base+'/rows/'+rowId+'/cells/'+colId+'/'+ref.key).set(true); inp.value=''; setTimeout(function(){ repop(); var ni=POP.el.querySelector('.db-pop-add .db-pop-input'); if(ni) ni.focus(); },160); } else { db.ref(base+'/rows/'+rowId+'/cells/'+colId).set(ref.key); closePop(); } } });
+        addWrap.appendChild(inp); body.appendChild(addWrap);
+        pop.appendChild(body);
+        setTimeout(function(){ if(inp && POP.open) inp.focus(); }, 0);
+      }
+      function openCellPop(cell) { if(!canWrite()) return; openPop(cell, section, function(pop){ buildCellPop(pop, cell.dataset.col, cell.dataset.row); }); }
+
+      function optRow(colId, o) {
+        var row=document.createElement('div'); row.className='db-opt-row';
+        var sw=document.createElement('button'); sw.type='button'; sw.className='db-swatch'; sw.style.background=colorBg(o.color); sw.title='Cor';
+        var pal=document.createElement('div'); pal.className='db-swatches'; pal.style.display='none';
+        PALETTE.forEach(function(pid){ var s=document.createElement('button'); s.type='button'; s.className='db-swatch'; s.style.background=colorBg(pid); s.title=pid; s.addEventListener('click', function(ev){ ev.stopPropagation(); db.ref(base+'/columns/'+colId+'/options/'+o.id+'/color').set(pid); setTimeout(repop,160); }); pal.appendChild(s); });
+        sw.addEventListener('click', function(ev){ ev.stopPropagation(); pal.style.display=(pal.style.display==='none')?'flex':'none'; });
+        var name=document.createElement('input'); name.className='db-opt-name'; name.value=o.name||'';
+        name.addEventListener('change', function(){ db.ref(base+'/columns/'+colId+'/options/'+o.id+'/name').set(name.value); });
+        name.addEventListener('keydown', function(ev){ if(ev.key==='Enter') name.blur(); });
+        var del=document.createElement('button'); del.type='button'; del.className='db-opt-del'; del.textContent='\u00d7'; del.title='Excluir op\u00e7\u00e3o';
+        del.addEventListener('click', function(ev){ ev.stopPropagation(); db.ref(base+'/columns/'+colId+'/options/'+o.id).remove(); setTimeout(repop,160); });
+        row.appendChild(sw); row.appendChild(name); row.appendChild(del); row.appendChild(pal);
+        return row;
+      }
+      function buildColMenu(pop, colId) {
+        var col=state.columns[colId]||{}; var type=col.type||'text';
+        var body=document.createElement('div'); body.className='db-pop-body';
+        var h1=document.createElement('div'); h1.className='db-pop-h'; h1.textContent='Tipo da coluna'; body.appendChild(h1);
+        var trow=document.createElement('div'); trow.className='db-type-row';
+        TYPES.forEach(function(tp){ var b=document.createElement('button'); b.type='button'; b.className='db-type-btn'+(type===tp[0]?' active':''); b.innerHTML='<span class="db-coltype">'+tp[2]+'</span>'+esc(tp[1]); b.addEventListener('click', function(){ if(!canWrite())return; db.ref(base+'/columns/'+colId+'/type').set(tp[0]); setTimeout(repop,160); }); trow.appendChild(b); });
+        body.appendChild(trow);
+        if(type==='select'||type==='multi'){
+          var h2=document.createElement('div'); h2.className='db-pop-h'; h2.textContent='Op\u00e7\u00f5es'; body.appendChild(h2);
+          var list=document.createElement('div'); list.className='db-opt-list';
+          optionsOf(col).forEach(function(o){ list.appendChild(optRow(colId,o)); });
+          body.appendChild(list);
+          var addWrap=document.createElement('div'); addWrap.className='db-pop-add';
+          var inp=document.createElement('input'); inp.className='db-pop-input'; inp.placeholder='Adicionar op\u00e7\u00e3o + Enter';
+          inp.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ var name=inp.value.trim(); if(!name)return; var cnt=optionsOf(col).length; db.ref(base+'/columns/'+colId+'/options').push().set({name:name,color:PALETTE[cnt%PALETTE.length],order:nextOrder(col.options)}); inp.value=''; setTimeout(function(){ repop(); var ni=POP.el.querySelector('.db-pop-add .db-pop-input'); if(ni) ni.focus(); },160); } });
+          addWrap.appendChild(inp); body.appendChild(addWrap);
         }
-        setAuthMsgAll('Falha no login: ' + (err && err.message ? err.message : err), 'err');
-      });
-    }
-    function signOutUser() { if (auth) auth.signOut(); }
+        var del=document.createElement('button'); del.type='button'; del.className='db-pop-del'; del.textContent='Excluir coluna'; del.addEventListener('click', function(){ if(canWrite()) db.ref(base+'/columns/'+colId).remove(); closePop(); });
+        body.appendChild(del);
+        pop.appendChild(body);
+      }
+      function openColMenu(btn) { if(!canWrite()) return; openPop(btn, section, function(pop){ buildColMenu(pop, btn.dataset.col); }); }
 
-    function wireAuth() {
-      if (authWired || !auth) return; authWired = true;
-      auth.onAuthStateChanged(function (user) {
-        if (mode !== 'restricted') return;
-        if (user) {
-          var email = (user.email || '').toLowerCase();
-          var ok = allowed.length > 0 && allowed.indexOf(email) >= 0;
-          setSignedInUI(true);
-          if (ok) { setAuthMsgAll('Conectado como ' + user.email, 'ok'); setStatusAll('Conectando…', 'warn'); tables.forEach(function (t) { t.start(); }); }
-          else { setAuthMsgAll('O e-mail ' + (user.email || '') + ' não está autorizado.', 'err'); setStatusAll('Sem acesso', 'err'); tables.forEach(function (t) { t.stop(); }); }
-        } else {
-          setSignedInUI(false); setAuthMsgAll('Entre com sua conta Google para acessar.'); setStatusAll('Aguardando login', 'warn'); tables.forEach(function (t) { t.stop(); });
-        }
-      });
+      section.addEventListener('change', function(e){ var t=e.target; if(!t.classList||!canWrite()) return; if(t.classList.contains('db-cell')){ var v=t.value; db.ref(base+'/rows/'+t.dataset.row+'/cells/'+t.dataset.col).set(v===''?null:v); } else if(t.classList.contains('db-check')){ db.ref(base+'/rows/'+t.dataset.row+'/cells/'+t.dataset.col).set(t.checked); } else if(t.classList.contains('db-colname')){ db.ref(base+'/columns/'+t.dataset.col+'/name').set(t.value); } });
+      section.addEventListener('click', function(e){ var t=e.target; if(!t.classList) return; if(t.classList.contains('db-del-row')){ if(canWrite()) db.ref(base+'/rows/'+t.dataset.row).remove(); return; } var mn=t.closest&&t.closest('.db-col-menu'); if(mn){ openColMenu(mn); return; } var sc=t.closest&&t.closest('.db-select-cell'); if(sc){ openCellPop(sc); return; } if(t.closest&&t.closest('.db-addcol')){ addCol(); return; } if(t.closest&&t.closest('.db-newbtn')){ addRow(); return; } });
+
+      return { start:start, stop:stop, render:render };
     }
+
+    function signIn() { if(!auth){ alert('Aguarde a conex\u00e3o autom\u00e1tica.'); return; } var provider=new firebase.auth.GoogleAuthProvider(); auth.signInWithPopup(provider).catch(function(err){ if(err&&(err.code==='auth/popup-blocked'||err.code==='auth/cancelled-popup-request'||err.code==='auth/operation-not-supported-in-this-environment')){ try{ auth.signInWithRedirect(provider); return; }catch(e){} } setAuthMsgAll('Falha no login: '+(err&&err.message?err.message:err),'err'); }); }
+    function signOutUser() { if(auth) auth.signOut(); }
+    function wireAuth() { if(authWired||!auth) return; authWired=true; auth.onAuthStateChanged(function(user){ if(mode!=='restricted') return; if(user){ var email=(user.email||'').toLowerCase(); var ok=allowed.length>0&&allowed.indexOf(email)>=0; setSignedInUI(true); if(ok){ setAuthMsgAll('Conectado como '+user.email,'ok'); setStatusAll('Conectando\u2026','warn'); tables.forEach(function(t){t.start();}); } else { setAuthMsgAll('O e-mail '+(user.email||'')+' n\u00e3o est\u00e1 autorizado.','err'); setStatusAll('Sem acesso','err'); tables.forEach(function(t){t.stop();}); } } else { setSignedInUI(false); setAuthMsgAll('Entre com sua conta Google para acessar.'); setStatusAll('Aguardando login','warn'); tables.forEach(function(t){t.stop();}); } }); }
 
     function connect() {
-      if (typeof firebase === 'undefined') { setStatusAll('SDK do Firebase não carregou (sem internet?)', 'err'); return; }
-      var cfg = HARDCODED_CONFIG;
-      if (!cfg || !cfg.databaseURL) { setStatusAll('Config inválida (falta databaseURL)', 'err'); return; }
-      mode = getMode();
-      allowed = currentEmails();
-      try { localStorage.setItem(LS_MODE, mode); localStorage.setItem(LS_EMAILS, el('dbEmailsInput') ? el('dbEmailsInput').value : ''); } catch (e) {}
-      try { app = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(cfg); } catch (e) { setStatusAll('Erro ao iniciar Firebase', 'err'); return; }
-      db = firebase.database(app); auth = firebase.auth(app);
-      if (mode === 'open') {
-        showAuthBars(false); setStatusAll('Conectando…', 'warn');
-        tables.forEach(function (t) { t.start(); });
-      } else {
-        showAuthBars(true); setStatusAll('Aguardando login', 'warn');
-        wireAuth();
-        try { auth.getRedirectResult().catch(function () {}); } catch (e) {}
-        tables.forEach(function (t) { t.render(); });
-      }
+      if(typeof firebase==='undefined'){ setStatusAll('SDK do Firebase n\u00e3o carregou (sem internet?)','err'); return; }
+      var cfg=HARDCODED_CONFIG; if(!cfg||!cfg.databaseURL){ setStatusAll('Config inv\u00e1lida (falta databaseURL)','err'); return; }
+      mode=getMode(); allowed=currentEmails();
+      try{ localStorage.setItem(LS_MODE,mode); localStorage.setItem(LS_EMAILS, el('dbEmailsInput')?el('dbEmailsInput').value:''); }catch(e){}
+      try{ app=(firebase.apps&&firebase.apps.length)?firebase.app():firebase.initializeApp(cfg); }catch(e){ setStatusAll('Erro ao iniciar Firebase','err'); return; }
+      db=firebase.database(app); auth=firebase.auth(app);
+      if(mode==='open'){ showAuthBars(false); setStatusAll('Conectando\u2026','warn'); tables.forEach(function(t){t.start();}); }
+      else { showAuthBars(true); setStatusAll('Aguardando login','warn'); wireAuth(); try{ auth.getRedirectResult().catch(function(){}); }catch(e){} tables.forEach(function(t){t.render();}); }
     }
 
     function loadSaved() {
-      var savedMode = null, savedEmails = null;
-      try { savedMode = localStorage.getItem(LS_MODE); savedEmails = localStorage.getItem(LS_EMAILS); } catch (e) {}
-      var useMode = (HARDCODED_MODE != null) ? HARDCODED_MODE : savedMode;
-      var useEmails = (HARDCODED_EMAILS != null) ? HARDCODED_EMAILS : savedEmails;
-      if (useEmails && el('dbEmailsInput')) el('dbEmailsInput').value = useEmails;
-      if (useMode) { var r = document.querySelector('input[name="dbMode"][value="' + useMode + '"]'); if (r) r.checked = true; }
+      var savedMode=null, savedEmails=null;
+      try{ savedMode=localStorage.getItem(LS_MODE); savedEmails=localStorage.getItem(LS_EMAILS); }catch(e){}
+      var useMode=(HARDCODED_MODE!=null)?HARDCODED_MODE:savedMode;
+      var useEmails=(HARDCODED_EMAILS!=null)?HARDCODED_EMAILS:savedEmails;
+      if(useEmails&&el('dbEmailsInput')) el('dbEmailsInput').value=useEmails;
+      if(useMode){ var r=document.querySelector('input[name="dbMode"][value="'+useMode+'"]'); if(r) r.checked=true; }
       syncModeUI();
     }
 
-    qsa('.db-wrap[data-node]').forEach(function (s) { tables.push(makeTable(s)); });
-    document.addEventListener('change', function (e) { if (e.target && e.target.name === 'dbMode') syncModeUI(); });
-    document.addEventListener('input', function (e) { if (e.target && e.target.id === 'dbEmailsInput') updateRulesOut(); });
-    var ap = el('dbApply'); if (ap) ap.addEventListener('click', connect);
-    var cr = el('dbCopyRules'); if (cr) cr.addEventListener('click', function () {
-      var txt = buildRules();
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { cr.textContent = 'Copiado!'; setTimeout(function () { cr.textContent = 'Copiar regras'; }, 1500); }); }
-    });
-    qsa('.db-signin').forEach(function (b) { b.addEventListener('click', signIn); });
-    qsa('.db-signout').forEach(function (b) { b.addEventListener('click', signOutUser); });
+    qsa('.db-wrap[data-node]').forEach(function(s){ tables.push(makeTable(s)); });
+    document.addEventListener('change', function(e){ if(e.target && e.target.name==='dbMode') syncModeUI(); });
+    document.addEventListener('input', function(e){ if(e.target && e.target.id==='dbEmailsInput') updateRulesOut(); });
+    var ap=el('dbApply'); if(ap) ap.addEventListener('click', connect);
+    var cr=el('dbCopyRules'); if(cr) cr.addEventListener('click', function(){ var txt=buildRules(); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ cr.textContent='Copiado!'; setTimeout(function(){ cr.textContent='Copiar regras'; },1500); }); } });
+    qsa('.db-signin').forEach(function(b){ b.addEventListener('click', signIn); });
+    qsa('.db-signout').forEach(function(b){ b.addEventListener('click', signOutUser); });
 
     loadSaved();
     connect();
